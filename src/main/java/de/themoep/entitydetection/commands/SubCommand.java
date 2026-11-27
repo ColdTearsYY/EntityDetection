@@ -28,11 +28,15 @@ public abstract class SubCommand {
     private final String arguments;
 
     public SubCommand(EntityDetection plugin, String command, String path, String arguments) {
+        this(plugin, command, path, arguments, path);
+    }
+
+    public SubCommand(EntityDetection plugin, String command, String path, String arguments, String permissionPath) {
         this.plugin = plugin;
         this.command = command;
         this.path = path;
         this.permission = new Permission(
-                plugin.getName().toLowerCase() + ".command." + getPath().replace(' ', '.').toLowerCase(),
+                plugin.getName().toLowerCase() + ".command." + permissionPath.replace(' ', '.').toLowerCase(),
                 "Get access to the /" + getCommand() + " " + getPath() + " subcommand.",
                 PermissionDefault.OP
         );

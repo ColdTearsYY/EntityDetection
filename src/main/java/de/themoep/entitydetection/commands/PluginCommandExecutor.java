@@ -54,7 +54,11 @@ public class PluginCommandExecutor implements CommandExecutor {
     }
 
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-        if (args.length == 0) {
+        if (args.length == 0 && plugin.usesMenu(sender) && sender.hasPermission("entitydetection.command.list")) {
+            plugin.getMenu().openHome((org.bukkit.entity.Player) sender);
+            return true;
+        }
+        if (args.length == 0 || (args.length == 1 && args[0].equalsIgnoreCase("help"))) {
             Component helpText = plugin.getMessage(sender, "help.header",
                     "name", plugin.getName(), "version", plugin.getDescription().getVersion(),
                     "author", plugin.getDescription().getAuthors().get(0));

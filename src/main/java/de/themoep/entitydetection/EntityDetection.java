@@ -7,6 +7,9 @@ import de.themoep.entitydetection.commands.PluginCommandExecutor;
 import de.themoep.entitydetection.commands.SearchSubCommand;
 import de.themoep.entitydetection.commands.StopSubCommand;
 import de.themoep.entitydetection.commands.TpSubCommand;
+import de.themoep.entitydetection.commands.MenuSubCommand;
+import de.themoep.entitydetection.menu.ResultMenu;
+import org.bukkit.entity.Player;
 import de.themoep.entitydetection.searcher.EntitySearch;
 import de.themoep.entitydetection.searcher.SearchResult;
 import de.themoep.entitydetection.searcher.SearchResultEntry;
@@ -21,7 +24,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -48,12 +51,13 @@ public class EntityDetection extends JavaPlugin {
     private PlatformScheduler scheduler;
 
     private LanguageManager lang;
+    private ResultMenu menu;
 
     private EntitySearch currentSearch;
 
-    private Map<SearchType, SearchResult<?>> results = new HashMap<>();
-    private Map<String, SearchResult<?>> customResults = new HashMap<>();
-    private Map<String, SearchResult<?>> lastResultViewed = new HashMap<>();
+    private Map<SearchType, SearchResult<?>> results = new ConcurrentHashMap<>();
+    private Map<String, SearchResult<?>> customResults = new ConcurrentHashMap<>();
+    private Map<String, SearchResult<?>> lastResultViewed = new ConcurrentHashMap<>();
 
     public PlatformScheduler getScheduler() {
         return scheduler;
@@ -69,11 +73,24 @@ public class EntityDetection extends JavaPlugin {
         if (!getConfig().getBoolean("use-player-locale", false)) {
             lang.setProvider(sender -> null);
         }
+        menu = new ResultMenu(this);
         PluginCommandExecutor cmdEx = new PluginCommandExecutor(this);
         cmdEx.register(new SearchSubCommand(this));
         cmdEx.register(new TpSubCommand(this));
         cmdEx.register(new ListSubCommand(this));
         cmdEx.register(new StopSubCommand(this));
+        cmdEx.register(new MenuSubCommand(this));
+        cmdEx.register(new ListSubCommand(this, "chat"));
+    }
+
+    public ResultMenu getMenu() { return menu; }
+
+    public boolean usesMenu(CommandSender sender) {
+        return sender instanceof Player && getConfig().getBoolean("menu.enabled", true);
+    }
+
+    public int resultPageSize(CommandSender sender) {
+        return usesMenu(sender) ? ResultMenu.PAGE_SIZE : 10;
     }
 
     public String getTypeName(CommandSender sender, String type) {
@@ -88,7 +105,9 @@ public class EntityDetection extends JavaPlugin {
     }
 
     public String getRawMessage(CommandSender sender, String key, String... replacements) {
-        return lang.getConfig(sender).get(key, replacements);
+        String message = lang.getConfig(sender).get(key, replacements);
+        // Keep text pagination in chat even when upgrading an existing language file.
+        return key.startsWith("result.footer.") ? message.replace("/detect list ", "/detect chat ") : message;
     }
 
     public Component getMessage(CommandSender sender, String key, String... replacements) {
@@ -135,6 +154,13 @@ public class EntityDetection extends JavaPlugin {
     }
 
     public void send(CommandSender sender, SearchResult<?> result, String resultType, int page) {
+        if (usesMenu(sender)) {
+            lastResultViewed.put(sender.getName(), result);
+            menu.open((Player) sender, result, page);
+        } else sendChat(sender, result, resultType, page);
+    }
+
+    public void sendChat(CommandSender sender, SearchResult<?> result, String resultType, int page) {
         lastResultViewed.put(sender.getName(), result);
 
         String dateStr = new SimpleDateFormat(getRawMessage(sender, "result.time-format")).format(new Date(result.getEndTime()));

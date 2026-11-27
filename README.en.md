@@ -2,6 +2,14 @@
 
 EntityDetection is a Paper/Folia plugin with which you can quickly find chunks with a large amount of Monsters, Animals or even Tile Entities like Hoppers in it.
 
+This Chinese fork adds a read-only inventory menu in v1.3.1-zh.2. Download this fork from [GitHub Releases](https://github.com/ColdTearsYY/EntityDetection/releases).
+
+`/detect` opens the scan center; completed searches and `/detect list` open paginated results (28 locations per page). Left-click to teleport, right-click for a paginated breakdown of every entity type. Controls provide navigation, the scan center, a scan with the same filters, and chat output. Each view retains its original result so later searches cannot change its click targets.
+
+`/detect menu` reopens the latest result, `/detect chat [page [type]]` keeps text output (10 entries per page), and `/detect help` shows command help. Menu and chat reuse `entitydetection.command.list`; scanning and teleporting retain their existing permissions. Console output stays in text. Set `menu.enabled: false` in config.yml to restore automatic chat output; the manual menu command remains available. Existing configuration and language files can be retained.
+
+The fork defaults to `language: zh_cn` and `use-player-locale: false`. Set `language: en` for English or enable player locales. Restart after updating the JAR, config, or language files. The upstream documentation below describes the original text interface.
+
 Very useful if you want to find XP-Farms that accumulate a large amount of mobs or that one infinite chicken or villager breeder that brings your server to its knees!
 
 ![Command Output](assets/command-output.png)

@@ -11,7 +11,7 @@ commands:
    entitydetection:
       aliases: [detect]
       description: 检测实体、掉落物和方块实体密集的已加载区块
-      usage: /<command> [search|tp|list|stop]
+      usage: /<command> [menu|search|list|chat|tp|stop|help]
       permission: entitydetection.command
       permission-message: '你没有使用此命令的权限：<permission>'
 permissions:

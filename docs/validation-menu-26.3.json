@@ -1,0 +1,35 @@
+{
+  "version": "1.3.1-zh.2",
+  "status": "PASS",
+  "environment": "Lophine/Folia 26.3-992, Java 25",
+  "artifact": {
+    "bytes": 177338,
+    "sha256": "12b0a4caf24dc2e54120ee4830f82793357ee307bf1cb424846e199632e9ff9a"
+  },
+  "runs": [
+    {
+      "name": "01-chinese",
+      "exit_code": 0,
+      "assertions": 111,
+      "log_sha256": "44e78209761d11736fe912a98f1cd9cd2f778241b21c22b7d50146cf778e0f13"
+    },
+    {
+      "name": "02-english",
+      "exit_code": 0,
+      "assertions": 43,
+      "log_sha256": "59377fee0e8732a844d0ab831d61ef6edafa045743e335fcd3d068beb4b322d7"
+    },
+    {
+      "name": "03-nonop",
+      "exit_code": 0,
+      "assertions": 151,
+      "log_sha256": "7d7240f9d3fa509a7a9b90bccbf53828ee7afafce3a26ab1e9559dbac59a4aec"
+    }
+  ],
+  "locale_resource_keys_per_language": 81,
+  "runtime_menu_keys_per_language": 38,
+  "limits": [
+    "Native fake player and synthetic inventory events; no real Minecraft client",
+    "WorldGuard, official Folia and high load untested"
+  ]
+}

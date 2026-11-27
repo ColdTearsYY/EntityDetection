@@ -24,9 +24,12 @@ import org.bukkit.entity.EntityType;
  */
 public class ListSubCommand extends SubCommand {
     public ListSubCommand(EntityDetection plugin) {
-        super(plugin, plugin.getName().toLowerCase(), "list",
-                "[<page> [monster|passive|misc|block|tile|all|<type>]]"
-        );
+        this(plugin, "list");
+    }
+
+    public ListSubCommand(EntityDetection plugin, String path) {
+        super(plugin, plugin.getName().toLowerCase(), path,
+                "[<page> [monster|passive|misc|block|tile|all|<type>]]", "list");
     }
 
     @Override
@@ -95,12 +98,14 @@ public class ListSubCommand extends SubCommand {
             return true;
         }
 
-        if (page < 1 || (page > 1 && (long) (page - 1) * 10 >= result.getSortedEntries().size())) {
+        int pageSize = getPath().equals("chat") ? 10 : getPlugin().resultPageSize(sender);
+        if (page < 1 || (page > 1 && (long) (page - 1) * pageSize >= result.getSortedEntries().size())) {
             sender.sendMessage(getPlugin().getMessage(sender, "error.no-page", "page", String.valueOf(page), "name", lastName));
             return true;
         }
 
-        getPlugin().send(sender, result, resultType, page - 1);
+        if (getPath().equals("chat")) getPlugin().sendChat(sender, result, resultType, page - 1);
+        else getPlugin().send(sender, result, resultType, page - 1);
         return true;
     }
 }

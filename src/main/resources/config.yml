@@ -5,3 +5,8 @@ language: zh_cn
 # false：玩家与控制台统一使用上面的 language。
 # true：按玩家客户端语言选择；没有对应翻译时回退到 language。
 use-player-locale: false
+
+# 玩家搜索和 list 默认打开菜单；控制台始终输出文字。
+# 设为 false 恢复聊天显示，仍可用 /detect menu 手动打开菜单。
+menu:
+  enabled: true

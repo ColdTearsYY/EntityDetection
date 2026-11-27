@@ -19,11 +19,15 @@ help:
   search: "查找实体或方块实体密集的已加载区块，默认搜索怪物。"
   stop: "停止当前正在运行的搜索。"
   tp: "按搜索结果编号传送到目标区块。"
+  menu: "打开最近搜索结果菜单；尚无结果时打开扫描主菜单。"
+  chat: "在聊天栏查看上次结果，每页 10 项。"
   arguments:
     search: "[monster|passive|misc|block|tile|entity|all|<英文类型>]"
     list: "[页码 [搜索类型]]"
     tp: "<结果编号>"
     stop: ""
+    menu: ""
+    chat: "[页码 [搜索类型]]"
   sub-command:
     usage: |-
       &yellow&%usage%
@@ -38,9 +42,9 @@ teleport:
 result:
   head: "[%type%搜索结果](green hover=%searchedtypes%) &gray&%timestamp%（统计耗时 %duration% 毫秒）："
   footer:
-    pagination: " [&green&上一页](/detect list %previouspage% %resulttype% hover=&blue&查看第 %previouspage% 页)   &yellow&第 %page% 页   [&green&下一页](/detect list %nextpage% %resulttype% hover=&blue&查看第 %nextpage% 页)"
-    next-page-only: " &gray&上一页   &yellow&第 %page% 页   [&green&下一页](/detect list %nextpage% %resulttype% hover=&blue&查看第 %nextpage% 页)"
-    previous-page-only: " [&green&上一页](/detect list %previouspage% %resulttype% hover=&blue&查看第 %previouspage% 页)   &yellow&第 %page% 页   &gray&下一页"
+    pagination: " [&green&上一页](/detect chat %previouspage% %resulttype% hover=&blue&查看第 %previouspage% 页)   &yellow&第 %page% 页   [&green&下一页](/detect chat %nextpage% %resulttype% hover=&blue&查看第 %nextpage% 页)"
+    next-page-only: " &gray&上一页   &yellow&第 %page% 页   [&green&下一页](/detect chat %nextpage% %resulttype% hover=&blue&查看第 %nextpage% 页)"
+    previous-page-only: " [&green&上一页](/detect chat %previouspage% %resulttype% hover=&blue&查看第 %previouspage% 页)   &yellow&第 %page% 页   &gray&下一页"
     no-pages: " &gray&上一页   &yellow&第 %page% 页   &gray&下一页"
   searched-types:
     head: "&yellow&本次搜索类型："
@@ -298,3 +302,43 @@ types:
   SCULK_SENSOR: 幽匿感测体
   CALIBRATED_SCULK_SENSOR: 校频幽匿感测体
   SCULK_SHRIEKER: 幽匿尖啸体
+menu:
+  home-title: "实体检测 · 扫描中心"
+  results-title: "检测结果 · %page%/%pages%"
+  details-title: "第 %rank% 项明细 · %page%/%pages%"
+  scan:
+    monster: "&red&怪物排行"
+    passive: "&green&友好生物排行"
+    item: "&gold&掉落物排行"
+    experience_orb: "&aqua&经验球排行"
+    hopper: "&yellow&漏斗排行"
+    tile: "&yellow&方块实体排行"
+    entity: "&aqua&全部实体"
+    all: "&light_purple&实体与方块实体"
+  scan-hint: "&gray&点击扫描已加载区域，完成后打开结果菜单"
+  entry: "&gold&第 %rank% 名 &white&· &red&%count% 个"
+  world: "&gray&世界 &white&%world%"
+  chunk: "&gray&区块坐标 &white&%x%, %z%"
+  block: "&gray&区块中心 X/Z &white&%x%, %z%"
+  location: "&gray&位置 &white&%location%"
+  count: "&gray&总数量 &gold&%count%"
+  type-count: "&green&%type% &gray&× &white&%count%"
+  type-id: "&dark_gray&英文 ID：%id%"
+  more-types: "&gray&还有 %count% 种，右键查看全部明细"
+  teleport-hint: "&yellow&左键 · 传送到现场"
+  detail-hint: "&aqua&右键 · 查看完整分类"
+  previous: "&yellow&上一页"
+  next: "&yellow&下一页"
+  home: "&green&扫描主菜单"
+  back: "&green&返回结果列表"
+  last-result: "&gold&查看最近结果"
+  rescan: "&aqua&按相同条件重新扫描"
+  summary: "&gold&本次统计"
+  summary-count: "&gray&共 &white&%entries% &gray&个位置，&gold&%total% &gray&个实体/方块实体"
+  snapshot: "&gray&搜索时间 &white&%time%"
+  loaded-only: "&dark_gray&仅统计当时已加载的区域，数量按实体计"
+  empty: "&yellow&本次没有找到符合条件的结果"
+  chat: "&white&在聊天栏查看"
+  help: "&white&查看命令帮助"
+  teleport: "&yellow&传送到此位置"
+  close: "&red&关闭菜单"
