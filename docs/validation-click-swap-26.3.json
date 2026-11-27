@@ -1,0 +1,21 @@
+{
+  "version": "1.3.1-zh.3",
+  "status": "PASS",
+  "clicks": {
+    "left": "details",
+    "right": "teleport"
+  },
+  "steps": 37,
+  "assertions": 113,
+  "legacy_language_hint_compatibility": "PASS",
+  "runtime_menu_keys": 38,
+  "artifact": {
+    "bytes": 177373,
+    "sha256": "2de6df0cab82ba08e04d6203d8c82bb5a214f9a18ce9e49e2dbb97bb2350f376"
+  },
+  "exit_code": 0,
+  "log_sha256": "d6a2f47239b83f1c76ae7bf637e1c51031bf9b24b32a41f78523e8494906c5a4",
+  "limits": [
+    "Native fake player and synthetic inventory events; no real client visual test"
+  ]
+}

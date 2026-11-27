@@ -4,7 +4,7 @@ EntityDetection is a Paper/Folia plugin with which you can quickly find chunks w
 
 This Chinese fork adds a read-only inventory menu in v1.3.1-zh.2. Download this fork from [GitHub Releases](https://github.com/ColdTearsYY/EntityDetection/releases).
 
-`/detect` opens the scan center; completed searches and `/detect list` open paginated results (28 locations per page). Left-click to teleport, right-click for a paginated breakdown of every entity type. Controls provide navigation, the scan center, a scan with the same filters, and chat output. Each view retains its original result so later searches cannot change its click targets.
+`/detect` opens the scan center; completed searches and `/detect list` open paginated results (28 locations per page). Left-click for a paginated breakdown of every entity type, right-click to teleport. Controls provide navigation, the scan center, a scan with the same filters, and chat output. Each view retains its original result so later searches cannot change its click targets.
 
 `/detect menu` reopens the latest result, `/detect chat [page [type]]` keeps text output (10 entries per page), and `/detect help` shows command help. Menu and chat reuse `entitydetection.command.list`; scanning and teleporting retain their existing permissions. Console output stays in text. Set `menu.enabled: false` in config.yml to restore automatic chat output; the manual menu command remains available. Existing configuration and language files can be retained.
 

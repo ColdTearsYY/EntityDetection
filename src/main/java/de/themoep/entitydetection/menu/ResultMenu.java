@@ -140,17 +140,17 @@ public final class ResultMenu implements Listener {
                 if (shown++ == 8) break;
                 lore.add(text(player, "type-count", "type", plugin.getTypeName(player, count.getKey()), "count", String.valueOf(count.getValue())));
             }
-            if (entry.getEntryCount().size() > 8) lore.add(text(player, "more-types", "count", String.valueOf(entry.getEntryCount().size() - 8)));
+            if (entry.getEntryCount().size() > 8) lore.add(text(player, "more-types-left-click", "count", String.valueOf(entry.getEntryCount().size() - 8)));
             lore.add(Component.empty());
-            lore.add(text(player, "teleport-hint"));
-            lore.add(text(player, "detail-hint"));
+            lore.add(text(player, "left-click-details"));
+            lore.add(text(player, "right-click-teleport"));
             ItemStack stack = item(player, icon(entry), "entry", lore);
             ItemMeta meta = stack.getItemMeta();
             meta.displayName(text(player, "entry", "rank", String.valueOf(index + 1), "count", String.valueOf(entry.getSize())));
             stack.setItemMeta(meta);
             view.inventory.setItem(CONTENT[offset], stack);
             view.actions.put(CONTENT[offset], right -> {
-                if (right) details(player, result, index, page, 0);
+                if (!right) details(player, result, index, page, 0);
                 else if (permission(player, "tp")) {
                     player.closeInventory();
                     teleport(player, result, index);
