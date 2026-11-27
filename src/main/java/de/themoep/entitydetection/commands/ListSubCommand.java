@@ -3,7 +3,6 @@ package de.themoep.entitydetection.commands;
 import de.themoep.entitydetection.EntityDetection;
 import de.themoep.entitydetection.searcher.SearchResult;
 import de.themoep.entitydetection.searcher.SearchType;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
@@ -40,7 +39,7 @@ public class ListSubCommand extends SubCommand {
             try {
                 page = Integer.parseInt(args[0]);
             } catch(NumberFormatException e) {
-                sender.sendMessage(ChatColor.YELLOW + args[0] + ChatColor.RED + " is not a proper number input!");
+                sender.sendMessage(getPlugin().getMessage(sender, "error.invalid-number", "input", args[0]));
                 return false;
             }
             if(args.length > 1) {
@@ -84,7 +83,7 @@ public class ListSubCommand extends SubCommand {
                     } catch (IllegalArgumentException ignored) {}
                 }
                 if (!found) {
-                    sender.sendMessage(ChatColor.YELLOW + arg + ChatColor.RED + " is neither a valid EntityType, Material, BlockState, SearchType or alias of a search type?");
+                    sender.sendMessage(getPlugin().getMessage(sender, "error.invalid-type", "input", arg));
                     return false;
                 }
                 resultType = lastName;
@@ -92,12 +91,12 @@ public class ListSubCommand extends SubCommand {
         }
 
         if(result == null) {
-            sender.sendMessage(ChatColor.RED + "No previous result for " + lastName + " found!");
+            sender.sendMessage(getPlugin().getMessage(sender, "error.no-result", "name", lastName));
             return true;
         }
 
-        if(page == 0 || result.getSortedEntries().size() < (page - 1) * 10) {
-            sender.sendMessage(ChatColor.RED + "There is no page " + page + " in the last " + lastName + " result!");
+        if (page < 1 || (page > 1 && (long) (page - 1) * 10 >= result.getSortedEntries().size())) {
+            sender.sendMessage(getPlugin().getMessage(sender, "error.no-page", "page", String.valueOf(page), "name", lastName));
             return true;
         }
 

@@ -6,8 +6,6 @@ import com.sk89q.worldguard.protection.ApplicableRegionSet;
 import com.sk89q.worldguard.protection.flags.Flags;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import com.sk89q.worldguard.protection.regions.RegionQuery;
-import de.themoep.entitydetection.Utils;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.BlockState;
@@ -54,7 +52,7 @@ public class WGSearchResult extends SearchResult<WGSearchResult.ProtectedRegionE
         try {
             World world = entry.getLocation().world.get();
             if (world == null) {
-                sender.sendMessage(ChatColor.RED + "World " + ChatColor.WHITE + entry.getLocation().worldName + ChatColor.RED + " is not loaded anymore.");
+                sender.sendMessage(plugin.getMessage(sender, "error.world-unloaded", "world", entry.getLocation().worldName));
                 return;
             }
             Location loc = wgLocation != null ? BukkitAdapter.adapt(wgLocation) : null;
@@ -65,14 +63,13 @@ public class WGSearchResult extends SearchResult<WGSearchResult.ProtectedRegionE
 
             scheduler.teleportAsync(sender, loc, PlayerTeleportEvent.TeleportCause.PLUGIN);
 
-            sender.sendMessage(
-                    ChatColor.GREEN + "Teleported to entry " + ChatColor.WHITE + i + ": " +
-                            ChatColor.YELLOW + entry.getLocation().region.getId() + " " + ChatColor.RED + entry.getSize() + " " +
-                            ChatColor.GREEN + Utils.enumToHumanName(entry.getEntryCount().get(0).getKey()) + "[" +
-                            ChatColor.WHITE + entry.getEntryCount().get(0).getValue() + ChatColor.GREEN + "]"
-            );
+            sender.sendMessage(plugin.getMessage(sender, "teleport.success",
+                    "entry", String.valueOf(i), "location", entry.getLocation().region.getId(),
+                    "size", String.valueOf(entry.getSize()),
+                    "type", plugin.getTypeName(sender, entry.getEntryCount().get(0).getKey()),
+                    "count", String.valueOf(entry.getEntryCount().get(0).getValue())));
         } catch(IllegalArgumentException e) {
-            sender.sendMessage(ChatColor.RED + e.getMessage());
+            sender.sendMessage(plugin.getMessage(sender, "error.teleport-failed", "reason", String.valueOf(e.getMessage())));
         }
     }
 

@@ -5,7 +5,6 @@ import com.google.common.collect.MultimapBuilder;
 import com.tcoded.folialib.impl.PlatformScheduler;
 import com.tcoded.folialib.wrapper.task.WrappedTask;
 import de.themoep.entitydetection.EntityDetection;
-import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -46,7 +45,7 @@ public class EntitySearch implements Consumer<WrappedTask> {
     private Set<EntityType> searchedEntities = new HashSet<>();
     private Set<Class<?>> searchedBlockStates = new HashSet<>();
     private Set<Material> searchedMaterial = new HashSet<>();
-    private long startTime;
+    private long startTime = System.currentTimeMillis();
     private boolean running = true;
     private Multimap<EntityType, Location> entities = MultimapBuilder.hashKeys().arrayListValues().build();
     private Map<Material, Multimap<Class, Location>> blockStates = new HashMap<>();
@@ -62,6 +61,10 @@ public class EntitySearch implements Consumer<WrappedTask> {
 
     public PlatformScheduler getScheduler() {
         return scheduler;
+    }
+
+    public EntityDetection getPlugin() {
+        return plugin;
     }
 
     public SearchType getType() {
@@ -184,12 +187,14 @@ public class EntitySearch implements Consumer<WrappedTask> {
     public void stop(String name) {
         running = false;
         if(!owner.getName().equals(name)) {
-            owner.sendMessage(ChatColor.YELLOW + name + ChatColor.RED + " stopped your " + getType() + " search after " + getDuration() + "s!");
+            owner.sendMessage(plugin.getMessage(owner, "search.stopped-by-other",
+                    "name", name, "type", plugin.getTypeName(owner, getType()),
+                    "duration", String.valueOf(getDuration())));
         }
     }
 
     public void accept(WrappedTask task) {
-        startTime = System.currentTimeMillis();
+        // startTime is captured when the search is created, including collection time.
         SearchResult<?> result;
         if (isWorldGuardRegion) result = new WGSearchResult(this);
         else result = new ChunkSearchResult(this);

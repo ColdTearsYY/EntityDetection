@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "date": "2026-11-27",
+  "version": "1.3.1-zh.1",
+  "server": "Lophine 26.3-992-ver/26.3@5c95bfb; API 26.3.build.992-stable",
+  "passed": 40,
+  "total": 40,
+  "jar_bytes": 162353,
+  "sha256": "468ef2324e4d78c361ae7232a48e04db1f29b31d24197b71a9890e278a8c5ccf",
+  "checks": [
+    {
+      "name": "unique YAML keys; Chinese display names available",
+      "passed": true
+    },
+    {
+      "name": "English and Chinese message keys match",
+      "passed": true
+    },
+    {
+      "name": "placeholders match across languages",
+      "passed": true
+    },
+    {
+      "name": "Chinese console messages parse",
+      "passed": true
+    },
+    {
+      "name": "Chinese player messages parse",
+      "passed": true
+    },
+    {
+      "name": "English console messages parse",
+      "passed": true
+    },
+    {
+      "name": "click and hover survive both locales",
+      "passed": true
+    },
+    {
+      "name": "Chinese help",
+      "passed": true
+    },
+    {
+      "name": "Chinese cow scan",
+      "passed": true
+    },
+    {
+      "name": "Chinese hopper scan",
+      "passed": true
+    },
+    {
+      "name": "Chinese block entities",
+      "passed": true
+    },
+    {
+      "name": "dropped items in two distant chunks",
+      "passed": true
+    },
+    {
+      "name": "negative page",
+      "passed": true
+    },
+    {
+      "name": "integer overflow page",
+      "passed": true
+    },
+    {
+      "name": "non-numeric page",
+      "passed": true
+    },
+    {
+      "name": "console teleport rejection",
+      "passed": true
+    },
+    {
+      "name": "no running search message",
+      "passed": true
+    },
+    {
+      "name": "WorldGuard missing message",
+      "passed": true
+    },
+    {
+      "name": "pending search stop avoids null dereference",
+      "passed": true
+    },
+    {
+      "name": "player search returns two hopper entries",
+      "passed": true
+    },
+    {
+      "name": "negative result index is rejected safely",
+      "passed": true
+    },
+    {
+      "name": "cross-region outbound teleport",
+      "passed": true
+    },
+    {
+      "name": "cross-region return teleport",
+      "passed": true
+    },
+    {
+      "name": "player list",
+      "passed": true
+    },
+    {
+      "name": "English config survives restart",
+      "passed": true
+    },
+    {
+      "name": "dropped items survive restart",
+      "passed": true
+    },
+    {
+      "name": "01-chinese clean shutdown",
+      "passed": true
+    },
+    {
+      "name": "01-chinese no logged error",
+      "passed": true
+    },
+    {
+      "name": "01-chinese UTF-8 capture",
+      "passed": true
+    },
+    {
+      "name": "02-english clean shutdown",
+      "passed": true
+    },
+    {
+      "name": "02-english no logged error",
+      "passed": true
+    },
+    {
+      "name": "02-english UTF-8 capture",
+      "passed": true
+    },
+    {
+      "name": "release version and Folia declaration",
+      "passed": true
+    },
+    {
+      "name": "packaged language and default configuration",
+      "passed": true
+    },
+    {
+      "name": "server API not bundled",
+      "passed": true
+    },
+    {
+      "name": "Java11 main bytecode",
+      "passed": true
+    },
+    {
+      "name": "installed and built jar match",
+      "passed": true
+    },
+    {
+      "name": "diagnostic removed",
+      "passed": true
+    },
+    {
+      "name": "default Chinese restored",
+      "passed": true
+    },
+    {
+      "name": "test port released",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Player checks used native Carpet fake player, not a real client",
+    "WorldGuard integration, upstream Folia and high load not tested",
+    "Pending-stop regression uses an injected pending search in the diagnostic plugin",
+    "Optional independent code review did not deliver a report; not counted as passing",
+    "Initial diagnostic calibration failures are archived separately and excluded from final runtime logs"
+  ]
+}

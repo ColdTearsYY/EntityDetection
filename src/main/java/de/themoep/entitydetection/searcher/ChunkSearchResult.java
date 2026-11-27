@@ -1,9 +1,7 @@
 package de.themoep.entitydetection.searcher;
 
 import de.themoep.entitydetection.ChunkLocation;
-import de.themoep.entitydetection.Utils;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.BlockState;
@@ -42,7 +40,7 @@ public class ChunkSearchResult extends SearchResult<ChunkLocation> {
         try {
             World targetWorld = Bukkit.getWorld(entry.getLocation().getWorld());
             if (targetWorld == null) {
-                sender.sendMessage(ChatColor.RED + "World " + ChatColor.WHITE + entry.getLocation().getWorld() + ChatColor.RED + " is not loaded anymore.");
+                sender.sendMessage(plugin.getMessage(sender, "error.world-unloaded", "world", entry.getLocation().getWorld()));
                 return;
             }
 
@@ -76,16 +74,15 @@ public class ChunkSearchResult extends SearchResult<ChunkLocation> {
                 Location finalLoc = loc;
                 scheduler.teleportAsync(sender, finalLoc, PlayerTeleportEvent.TeleportCause.PLUGIN);
 
-                sender.sendMessage(
-                        ChatColor.GREEN + "Teleported to entry " + ChatColor.WHITE + i + ": " +
-                                ChatColor.YELLOW + entry.getLocation() + " " + ChatColor.RED + entry.getSize() + " " +
-                                ChatColor.GREEN + Utils.enumToHumanName(entry.getEntryCount().get(0).getKey()) + "[" +
-                                ChatColor.WHITE + entry.getEntryCount().get(0).getValue() + ChatColor.GREEN + "]"
-                );
+                sender.sendMessage(plugin.getMessage(sender, "teleport.success",
+                        "entry", String.valueOf(i), "location", entry.getLocation().toString(),
+                        "size", String.valueOf(entry.getSize()),
+                        "type", plugin.getTypeName(sender, entry.getEntryCount().get(0).getKey()),
+                        "count", String.valueOf(entry.getEntryCount().get(0).getValue())));
             }));
 
         } catch(IllegalArgumentException e) {
-            sender.sendMessage(ChatColor.RED + e.getMessage());
+            sender.sendMessage(plugin.getMessage(sender, "error.teleport-failed", "reason", String.valueOf(e.getMessage())));
         }
     }
 }

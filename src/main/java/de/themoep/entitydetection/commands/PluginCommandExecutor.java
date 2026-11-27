@@ -3,7 +3,6 @@ package de.themoep.entitydetection.commands;
 import de.themoep.entitydetection.EntityDetection;
 import de.themoep.minedown.adventure.Replacer;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -33,13 +32,9 @@ public class PluginCommandExecutor implements CommandExecutor {
     private final EntityDetection plugin;
 
     private final Map<String, Map<String, SubCommand>> subCommands = new HashMap<>();
-    private final Component header;
 
     public PluginCommandExecutor(EntityDetection plugin) {
         this.plugin = plugin;
-        header = Component.text(plugin.getDescription().getAuthors().get(0) + "'s ").color(NamedTextColor.GRAY)
-                .append(Component.text(plugin.getName()).color(NamedTextColor.RED))
-                .append(Component.text(" v" + plugin.getDescription().getVersion()).color(NamedTextColor.GRAY));
         plugin.getCommand(plugin.getName().toLowerCase()).setExecutor(this);
     }
 
@@ -60,13 +55,15 @@ public class PluginCommandExecutor implements CommandExecutor {
 
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (args.length == 0) {
-            Component helpText = Component.empty().append(header);
+            Component helpText = plugin.getMessage(sender, "help.header",
+                    "name", plugin.getName(), "version", plugin.getDescription().getVersion(),
+                    "author", plugin.getDescription().getAuthors().get(0));
             if (subCommands.containsKey(cmd.getName())) {
                 for (SubCommand sub : subCommands.get(cmd.getName()).values()) {
                     if (!sender.hasPermission(sub.getPermission())) {
                         continue;
                     }
-                    Component commandHelp = plugin.getMessage(sender, "help.sub-command.usage", "usage", sub.getUsage(label));
+                    Component commandHelp = plugin.getMessage(sender, "help.sub-command.usage", "usage", getUsage(sender, sub, label));
                     commandHelp = Replacer.replaceIn(commandHelp,
                             "description", plugin.getMessage(sender, "help." + sub.getPath().replace(' ', '.'))
                     );
@@ -115,8 +112,13 @@ public class PluginCommandExecutor implements CommandExecutor {
             subArgs = Arrays.copyOfRange(args, pathPartCount, args.length);
         }
         if (!sub.execute(sender, subArgs)) {
-            sender.sendMessage(plugin.getMessage(sender, "help.usage", "usage", sub.getUsage(label)));
+            sender.sendMessage(plugin.getMessage(sender, "help.usage", "usage", getUsage(sender, sub, label)));
         }
         return true;
+    }
+
+    private String getUsage(CommandSender sender, SubCommand sub, String label) {
+        return "/" + label + " " + sub.getPath() + " "
+                + plugin.getRawMessage(sender, "help.arguments." + sub.getPath());
     }
 }

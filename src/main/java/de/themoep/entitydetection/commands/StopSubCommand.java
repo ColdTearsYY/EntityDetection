@@ -2,7 +2,6 @@ package de.themoep.entitydetection.commands;
 
 import de.themoep.entitydetection.EntityDetection;
 import de.themoep.entitydetection.searcher.EntitySearch;
-import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 
 /**
@@ -29,11 +28,13 @@ public class StopSubCommand extends SubCommand {
 
     @Override
     public boolean execute(CommandSender sender, String[] args) {
+        EntitySearch search = getPlugin().getCurrentSearch();
         if(getPlugin().stopSearch(sender.getName())) {
-            EntitySearch search = getPlugin().getCurrentSearch();
-            sender.sendMessage(ChatColor.YELLOW + "Stopped " + search.getType().toString() + " search by " + search.getOwner() + " after " + search.getDuration() + "s!" );
+            sender.sendMessage(getPlugin().getMessage(sender, "search.stopped",
+                    "type", getPlugin().getTypeName(sender, search.getType()), "owner", search.getOwner(),
+                    "duration", String.valueOf(search.getDuration())));
         } else {
-            sender.sendMessage(ChatColor.RED + "There is no search running currently.");
+            sender.sendMessage(getPlugin().getMessage(sender, "error.no-search"));
         }
         return true;
     }

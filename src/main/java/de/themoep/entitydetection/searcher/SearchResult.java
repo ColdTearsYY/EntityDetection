@@ -1,6 +1,7 @@
 package de.themoep.entitydetection.searcher;
 
 import com.tcoded.folialib.impl.PlatformScheduler;
+import de.themoep.entitydetection.EntityDetection;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.BlockState;
@@ -33,6 +34,7 @@ import java.util.Set;
  */
 public abstract class SearchResult<T> {
     protected final PlatformScheduler scheduler;
+    protected final EntityDetection plugin;
     private SearchType type;
     private Set<String> searched;
     private long startTime;
@@ -49,6 +51,7 @@ public abstract class SearchResult<T> {
     protected List<SearchResultEntry<T>> resultEntryList = new ArrayList<>();
 
     public SearchResult(EntitySearch search) {
+        plugin = search.getPlugin();
         scheduler = search.getScheduler();
         type = search.getType();
         searched = new HashSet<>();

@@ -4,7 +4,6 @@ import de.themoep.entitydetection.EntityDetection;
 import de.themoep.entitydetection.searcher.EntitySearch;
 import de.themoep.entitydetection.searcher.SearchType;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
@@ -42,7 +41,7 @@ public class SearchSubCommand extends SubCommand {
                     if (plugin != null && plugin.isEnabled() && plugin.getDescription().getVersion().startsWith("7"))
                         search.setWorldGuardRegion(true);
                     else {
-                        sender.sendMessage(ChatColor.RED + "Unable to start WorldGuard search. WorldGuard not enabled or outdated!");
+                        sender.sendMessage(getPlugin().getMessage(sender, "error.worldguard-unavailable"));
                         return true;
                     }
                     if (args.length == 1) search.setType(SearchType.MONSTER);
@@ -83,6 +82,7 @@ public class SearchSubCommand extends SubCommand {
                     } catch (IllegalArgumentException ignored) {}
                 }
                 if (!found) {
+                    sender.sendMessage(getPlugin().getMessage(sender, "error.invalid-type", "input", arg));
                     return false;
                 }
             }
@@ -90,7 +90,7 @@ public class SearchSubCommand extends SubCommand {
             search.setType(SearchType.MONSTER);
         }
         if(!getPlugin().startSearch(search)) {
-            sender.sendMessage(ChatColor.YELLOW + search.getOwner() + ChatColor.RED + " already started a search!");
+            sender.sendMessage(getPlugin().getMessage(sender, "error.search-running"));
         }
         return true;
     }

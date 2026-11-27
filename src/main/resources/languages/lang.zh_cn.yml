@@ -1,0 +1,300 @@
+# 可修改文字与颜色；请保留 %占位符% 和点击命令。
+error:
+  no-permission: "&red&你没有执行 [%action%](yellow) 的权限，需要权限节点 [%permission%](yellow)。"
+  player-only: "&red&此命令只能由游戏内玩家执行。"
+  view-result-first: "&red&请先使用 /detect search 或 /detect list 查看搜索结果，再按编号传送。"
+  invalid-number: "&red&[%input%](yellow) 不是有效的整数。"
+  invalid-type: "&red&无法识别类型 [%input%](yellow)，请使用实体、方块材质或搜索分类的英文名称。"
+  no-entry: "&red&搜索结果中没有编号 [%entry%](yellow)。"
+  no-result: "&red&没有找到 [%name%](yellow) 的历史搜索结果。"
+  no-page: "&red&[%name%](yellow) 的搜索结果中没有第 [%page%](yellow) 页。"
+  worldguard-unavailable: "&red&无法按领地区域搜索：WorldGuard 7 未启用或版本不兼容。"
+  search-running: "&red&已有搜索正在运行，请稍后再试，或使用 /detect stop 停止搜索。"
+  no-search: "&red&当前没有正在运行的搜索。"
+  world-unloaded: "&red&世界 [%world%](yellow) 当前未加载，无法传送。"
+  teleport-failed: "&red&传送失败：%reason%"
+help:
+  header: "&red&%name% &gray&v%version% &white&实体检测工具 &gray&作者：%author%"
+  list: "查看上次搜索结果；可指定页码和搜索类型。"
+  search: "查找实体或方块实体密集的已加载区块，默认搜索怪物。"
+  stop: "停止当前正在运行的搜索。"
+  tp: "按搜索结果编号传送到目标区块。"
+  arguments:
+    search: "[monster|passive|misc|block|tile|entity|all|<英文类型>]"
+    list: "[页码 [搜索类型]]"
+    tp: "<结果编号>"
+    stop: ""
+  sub-command:
+    usage: |-
+      &yellow&%usage%
+      &white&%description%
+    none: "&red&命令 %command% 没有可用的子命令。"
+  usage: "用法：&yellow&%usage%"
+search:
+  stopped: "&yellow&已停止 [%owner%](white) 发起的%type%搜索，已运行 %duration% 秒。"
+  stopped-by-other: "&red&[%name%](yellow) 停止了你的%type%搜索，已运行 %duration% 秒。"
+teleport:
+  success: "&green&已发起传送至结果 [&white&%entry%&green&]：&yellow&%location% &gray&共 &red&%size% &gray&个，&green&%type% [&white&%count%&green&]"
+result:
+  head: "[%type%搜索结果](green hover=%searchedtypes%) &gray&%timestamp%（统计耗时 %duration% 毫秒）："
+  footer:
+    pagination: " [&green&上一页](/detect list %previouspage% %resulttype% hover=&blue&查看第 %previouspage% 页)   &yellow&第 %page% 页   [&green&下一页](/detect list %nextpage% %resulttype% hover=&blue&查看第 %nextpage% 页)"
+    next-page-only: " &gray&上一页   &yellow&第 %page% 页   [&green&下一页](/detect list %nextpage% %resulttype% hover=&blue&查看第 %nextpage% 页)"
+    previous-page-only: " [&green&上一页](/detect list %previouspage% %resulttype% hover=&blue&查看第 %previouspage% 页)   &yellow&第 %page% 页   &gray&下一页"
+    no-pages: " &gray&上一页   &yellow&第 %page% 页   &gray&下一页"
+  searched-types:
+    head: "&yellow&本次搜索类型："
+    entry: " &dark_purple&%type%"
+  time-format: "yyyy-MM-dd HH:mm:ss"
+  entry: "[ %line%：&yellow&%location% &gray&共 &red&%size% &gray&个%entitycounts%](/detect tp %line% hover=&blue&点击传送到第 %line% 项结果)"
+  entity-count: " &green&%type% [&white&%count%&green&]"
+  no-entries: " &yellow&已加载的区块中没有找到符合条件的实体或方块实体。"
+# 名称仅用于显示，命令参数仍使用英文 ID；未知名称会回退为英文。
+types:
+  MONSTER: 怪物
+  PASSIVE: 友好生物
+  MISC: 杂项实体
+  BLOCK: 装饰实体
+  ENTITY: 实体
+  TILE: 方块实体
+  ALL: 全部类型
+  CUSTOM: 自定义类型
+  BLOCK_STATE: 方块实体
+  ANIMAL: 动物
+  ALLAY: 悦灵
+  AREA_EFFECT_CLOUD: 区域效果云
+  ARMADILLO: 犰狳
+  ARMOR_STAND: 盔甲架
+  ARROW: 箭
+  AXOLOTL: 美西螈
+  BAT: 蝙蝠
+  BEE: 蜜蜂
+  BLAZE: 烈焰人
+  BLOCK_DISPLAY: 方块展示实体
+  BOGGED: 沼骸
+  BOAT: 船
+  BREEZE: 旋风人
+  BREEZE_WIND_CHARGE: 旋风人风弹
+  CAMEL: 骆驼
+  CAMEL_HUSK: 尸壳骆驼
+  CAT: 猫
+  CAVE_SPIDER: 洞穴蜘蛛
+  CHEST_BOAT: 运输船
+  CHICKEN: 鸡
+  COD: 鳕鱼
+  COPPER_GOLEM: 铜傀儡
+  COW: 牛
+  CREAKING: 嘎枝
+  CREEPER: 苦力怕
+  DOLPHIN: 海豚
+  DONKEY: 驴
+  DRAGON_FIREBALL: 龙息火球
+  DROWNED: 溺尸
+  EGG: 鸡蛋
+  ELDER_GUARDIAN: 远古守卫者
+  ENDER_CRYSTAL: 末地水晶
+  END_CRYSTAL: 末地水晶
+  ENDER_DRAGON: 末影龙
+  ENDER_PEARL: 末影珍珠
+  ENDER_SIGNAL: 末影之眼
+  EYE_OF_ENDER: 末影之眼
+  ENDERMAN: 末影人
+  ENDERMITE: 末影螨
+  EVOKER: 唤魔者
+  EVOKER_FANGS: 唤魔者尖牙
+  EXPERIENCE_ORB: 经验球
+  FALLING_BLOCK: 下落的方块
+  FIREBALL: 火球
+  FIREWORK: 烟花火箭
+  FIREWORK_ROCKET: 烟花火箭
+  FISHING_HOOK: 浮标
+  FISHING_BOBBER: 浮标
+  FOX: 狐狸
+  FROG: 青蛙
+  GHAST: 恶魂
+  GIANT: 巨人
+  GLOW_ITEM_FRAME: 荧光物品展示框
+  GLOW_SQUID: 发光鱿鱼
+  GOAT: 山羊
+  GUARDIAN: 守卫者
+  HAPPY_GHAST: 快乐恶魂
+  HOGLIN: 疣猪兽
+  HORSE: 马
+  HUSK: 尸壳
+  HUSK_CAMEL: 尸壳骆驼
+  ILLUSIONER: 幻术师
+  INTERACTION: 交互实体
+  IRON_GOLEM: 铁傀儡
+  ITEM: 掉落物
+  DROPPED_ITEM: 掉落物
+  ITEM_DISPLAY: 物品展示实体
+  ITEM_FRAME: 物品展示框
+  LEASH_HITCH: 拴绳结
+  LEASH_KNOT: 拴绳结
+  LIGHTNING: 闪电
+  LIGHTNING_BOLT: 闪电
+  LLAMA: 羊驼
+  LLAMA_SPIT: 羊驼唾沫
+  MAGMA_CUBE: 岩浆怪
+  MARKER: 标记实体
+  MINECART: 矿车
+  MINECART_CHEST: 运输矿车
+  CHEST_MINECART: 运输矿车
+  MINECART_COMMAND: 命令方块矿车
+  COMMAND_BLOCK_MINECART: 命令方块矿车
+  MINECART_FURNACE: 动力矿车
+  FURNACE_MINECART: 动力矿车
+  MINECART_HOPPER: 漏斗矿车
+  HOPPER_MINECART: 漏斗矿车
+  MINECART_MOB_SPAWNER: 刷怪笼矿车
+  SPAWNER_MINECART: 刷怪笼矿车
+  MINECART_TNT: TNT矿车
+  TNT_MINECART: TNT矿车
+  MUSHROOM_COW: 哞菇
+  MOOSHROOM: 哞菇
+  MULE: 骡
+  NAUTILUS: 鹦鹉螺
+  OCELOT: 豹猫
+  OMINOUS_ITEM_SPAWNER: 不祥物品生成器
+  PAINTING: 画
+  PANDA: 熊猫
+  PARCHED: 枯骸
+  PARROT: 鹦鹉
+  PHANTOM: 幻翼
+  PIG: 猪
+  PIGLIN: 猪灵
+  PIGLIN_BRUTE: 猪灵蛮兵
+  PILLAGER: 掠夺者
+  PLAYER: 玩家
+  POLAR_BEAR: 北极熊
+  POTION: 药水
+  SPLASH_POTION: 喷溅型药水
+  LINGERING_POTION: 滞留型药水
+  PRIMED_TNT: 点燃的TNT
+  TNT: 点燃的TNT
+  PUFFERFISH: 河豚
+  RABBIT: 兔子
+  RAVAGER: 劫掠兽
+  SALMON: 鲑鱼
+  SHEEP: 绵羊
+  SHULKER: 潜影贝
+  SHULKER_BULLET: 潜影弹
+  SILVERFISH: 蠹虫
+  SKELETON: 骷髅
+  SKELETON_HORSE: 骷髅马
+  SLIME: 史莱姆
+  SMALL_FIREBALL: 小火球
+  SNIFFER: 嗅探兽
+  SNOWBALL: 雪球
+  SNOWMAN: 雪傀儡
+  SNOW_GOLEM: 雪傀儡
+  SPIDER: 蜘蛛
+  SPECTRAL_ARROW: 光灵箭
+  SQUID: 鱿鱼
+  STRAY: 流浪者
+  STRIDER: 炽足兽
+  TADPOLE: 蝌蚪
+  TEXT_DISPLAY: 文本展示实体
+  THROWN_EXP_BOTTLE: 附魔之瓶
+  EXPERIENCE_BOTTLE: 附魔之瓶
+  TRADER_LLAMA: 行商羊驼
+  TRIDENT: 三叉戟
+  TROPICAL_FISH: 热带鱼
+  TURTLE: 海龟
+  VEX: 恼鬼
+  VILLAGER: 村民
+  VINDICATOR: 卫道士
+  WANDERING_TRADER: 流浪商人
+  WARDEN: 监守者
+  WIND_CHARGE: 风弹
+  WITCH: 女巫
+  WITHER: 凋灵
+  WITHER_SKELETON: 凋灵骷髅
+  WITHER_SKULL: 凋灵之首
+  WOLF: 狼
+  ZOGLIN: 僵尸疣猪兽
+  ZOMBIE: 僵尸
+  ZOMBIE_HORSE: 僵尸马
+  ZOMBIE_NAUTILUS: 僵尸鹦鹉螺
+  ZOMBIE_VILLAGER: 僵尸村民
+  ZOMBIFIED_PIGLIN: 僵尸猪灵
+  UNKNOWN: 未知实体
+  OAK_BOAT: 橡木船
+  SPRUCE_BOAT: 云杉木船
+  BIRCH_BOAT: 白桦木船
+  JUNGLE_BOAT: 丛林木船
+  ACACIA_BOAT: 金合欢木船
+  DARK_OAK_BOAT: 深色橡木船
+  MANGROVE_BOAT: 红树木船
+  CHERRY_BOAT: 樱花木船
+  PALE_OAK_BOAT: 苍白橡木船
+  BAMBOO_RAFT: 竹筏
+  OAK_CHEST_BOAT: 橡木运输船
+  SPRUCE_CHEST_BOAT: 云杉木运输船
+  BIRCH_CHEST_BOAT: 白桦木运输船
+  JUNGLE_CHEST_BOAT: 丛林木运输船
+  ACACIA_CHEST_BOAT: 金合欢木运输船
+  DARK_OAK_CHEST_BOAT: 深色橡木运输船
+  MANGROVE_CHEST_BOAT: 红树木运输船
+  CHERRY_CHEST_BOAT: 樱花木运输船
+  PALE_OAK_CHEST_BOAT: 苍白橡木运输船
+  BAMBOO_CHEST_RAFT: 运输竹筏
+  HOPPER: 漏斗
+  CHEST: 箱子
+  TRAPPED_CHEST: 陷阱箱
+  ENDER_CHEST: 末影箱
+  BARREL: 木桶
+  FURNACE: 熔炉
+  BLAST_FURNACE: 高炉
+  SMOKER: 烟熏炉
+  BREWING_STAND: 酿造台
+  DISPENSER: 发射器
+  DROPPER: 投掷器
+  SHULKER_BOX: 潜影盒
+  WHITE_SHULKER_BOX: 白色潜影盒
+  ORANGE_SHULKER_BOX: 橙色潜影盒
+  MAGENTA_SHULKER_BOX: 品红色潜影盒
+  LIGHT_BLUE_SHULKER_BOX: 淡蓝色潜影盒
+  YELLOW_SHULKER_BOX: 黄色潜影盒
+  LIME_SHULKER_BOX: 黄绿色潜影盒
+  PINK_SHULKER_BOX: 粉红色潜影盒
+  GRAY_SHULKER_BOX: 灰色潜影盒
+  LIGHT_GRAY_SHULKER_BOX: 淡灰色潜影盒
+  CYAN_SHULKER_BOX: 青色潜影盒
+  PURPLE_SHULKER_BOX: 紫色潜影盒
+  BLUE_SHULKER_BOX: 蓝色潜影盒
+  BROWN_SHULKER_BOX: 棕色潜影盒
+  GREEN_SHULKER_BOX: 绿色潜影盒
+  RED_SHULKER_BOX: 红色潜影盒
+  BLACK_SHULKER_BOX: 黑色潜影盒
+  BEACON: 信标
+  SPAWNER: 刷怪笼
+  MOB_SPAWNER: 刷怪笼
+  TRIAL_SPAWNER: 试炼刷怪笼
+  VAULT: 宝库
+  CRAFTER: 合成器
+  BEEHIVE: 蜂箱
+  BEE_NEST: 蜂巢
+  CAMPFIRE: 营火
+  SOUL_CAMPFIRE: 灵魂营火
+  SIGN: 告示牌
+  HANGING_SIGN: 悬挂式告示牌
+  SKULL: 生物头颅
+  BANNER: 旗帜
+  BED: 床
+  LECTERN: 讲台
+  JUKEBOX: 唱片机
+  CHISELED_BOOKSHELF: 雕纹书架
+  DECORATED_POT: 饰纹陶罐
+  COMMAND_BLOCK: 命令方块
+  STRUCTURE_BLOCK: 结构方块
+  JIGSAW: 拼图方块
+  CONDUIT: 潮涌核心
+  ENCHANTING_TABLE: 附魔台
+  END_PORTAL: 末地传送门
+  END_GATEWAY: 末地折跃门
+  DAYLIGHT_DETECTOR: 阳光探测器
+  BELL: 钟
+  SCULK_SENSOR: 幽匿感测体
+  CALIBRATED_SCULK_SENSOR: 校频幽匿感测体
+  SCULK_SHRIEKER: 幽匿尖啸体

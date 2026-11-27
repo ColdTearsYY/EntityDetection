@@ -1,106 +1,77 @@
-# <img src="assets/icon.png" height="32px" alt="Entity Detection Icon"/> EntityDetection
+# EntityDetection 简体中文版
 
-EntityDetection is a Paper/Folia plugin with which you can quickly find chunks with a large amount of Monsters, Animals or even Tile Entities like Hoppers in it.
+查找实体、掉落物或方块实体密集的已加载区块，按数量排序，并点击结果传送现场查看。
 
-Very useful if you want to find XP-Farms that accumulate a large amount of mobs or that one infinite chicken or villager breeder that brings your server to its knees!
+本仓库是 [Minebench/EntityDetection](https://github.com/Minebench/EntityDetection) 的中文 fork，由 ColdTearsYY 维护。原作者 Phoenix616，许可证仍为 MPL-2.0。[上游英文说明](README.en.md)。
 
-![Command Output](assets/command-output.png)
+## 安装与更新
 
-## Installation
+从 [本仓库 Releases](https://github.com/ColdTearsYY/EntityDetection/releases) 下载中文版 JAR。完整关闭服务器，将其放入 `plugins`，移走旧版 EntityDetection JAR，再启动服务器。同名插件只保留一个版本。
 
-1. Download the latest version of the EntityDetection plugin:
-   1. [Modrinth](https://modrinth.com/mod/entitydetection)
-   2. [Hangar](https://hangar.papermc.io/plugins/EntityDetection)
-   3. [Dev Builds](https://ci.minebench.de/job/EntityDetection/)
-2. Place the downloaded `.jar` file into the `plugins` directory of your Paper server.
-3. Restart the server to enable the plugin.
+需要 Paper 或 Folia 及其衍生服务端，无必需前置插件。`WorldGuard 7` 为可选联动。本 fork 保留 `folia-supported: true`，当前 26.3 实测环境为工作区 Lophine/Folia 26.3-992；详细覆盖范围见 [验证记录](docs/validation-26.3.md)。
 
-## Dependencies
+## 常用命令
 
-This plugin does not require any other plugin to run, but it requires [Paper](https://papermc.io/downloads/paper) or [Folia](https://papermc.io/downloads/folia) to be used as the server software and can optionally integrate with [WorldGuard](https://worldguard.enginehub.org/) for region-based entity detection.
+| 命令 | 用途 |
+| --- | --- |
+| `/detect` | 查看中文帮助 |
+| `/detect search` | 默认搜索怪物 |
+| `/detect search monster` | 搜索怪物密集的区块 |
+| `/detect search passive` | 搜索动物、村民等友好生物 |
+| `/detect search item` | 查找掉落物堆积的区块；旧版可使用 `dropped_item` |
+| `/detect search experience_orb` | 查找经验球堆积 |
+| `/detect search villager` | 查找村民繁殖机或交易区 |
+| `/detect search hopper` | 查找漏斗密集的区块 |
+| `/detect search tile` | 搜索漏斗、箱子等方块实体 |
+| `/detect search entity` | 搜索所有实体 |
+| `/detect search all` | 合并统计实体与方块实体 |
+| `/detect search item experience_orb` | 同时搜索多种类型 |
+| `/detect search --regions monster` | 按 WorldGuard 领地区域汇总 |
+| `/detect list` | 重新查看上次结果 |
+| `/detect list 2` | 查看第 2 页 |
+| `/detect list 1 hopper` | 查看之前保存的漏斗搜索结果 |
+| `/detect tp 1` | 传送到第 1 项结果；仅玩家可用 |
+| `/detect stop` | 停止当前搜索 |
 
-## Usage
+命令参数保留英文 ID，显示名称为中文。`misc` 代表掉落物、船、矿车及投射物等杂项实体；`block` 代表盔甲架、展示框、画等装饰实体，`tile` 才是方块实体。结果中的坐标为 **区块坐标**，可点击行传送。
 
-### Commands
+**扫描只统计已加载的实体和区块，不能用来查找从未加载或当前已卸载的农场。** 掉落物数量指 Item 实体数；一堆 64 个圆石通常计为一个实体，本版不按物品材质或堆叠件数细分，也没有自动清理功能。
 
-- `/detect search [monster|passive|misc|block|tile|entity|all|<type>]`
-    - The main plugin command. Start a search for chunks with lots of entities in it. Without any type it searches for Monsters but you can also search for a specific type of entities (take a look at the different types below) or for single [entity types](https://jd.papermc.io/paper/1.21.4/org/bukkit/entity/EntityType.html). With version 1.1 you can also search for Hopper and other blockstates! You can also combine different types by just inputting them after each other separated by a space. When the search is finished you will get a list for all chunks sorted by their entity count.
+## 中文与配置
 
-- `/detect search --regions [<type>]`
-    - List results based on WorldGuard regions instead of chunks
+首次启动后生成 `plugins/EntityDetection/config.yml`：
 
-- `/detect list [<page> [monster|passive|misc|block|tile|all|<type>]]`
-    - List more pages of a previous search result. You can specify a type to see the last search of a specific type.
+```yaml
+language: zh_cn
+use-player-locale: false
+```
 
-- `/detect stop`
-    - Stops the currently running search.
+默认玩家与控制台都用中文。改为 `language: en` 可切换英文；将 `use-player-locale` 设为 `true` 可跟随玩家客户端语言，缺少对应语言时使用默认语言。上游 JVM 参数 `-Dde.themoep.entitydetection.default-language=...` 仍可覆盖 `language`。
 
-- `/detect tp <#result>`
-    - Teleport to a specific entry number from a search. (You can also directly click on the entry line to teleport to it!)
+提示、颜色、翻页悬停与实体显示名称可在 `plugins/EntityDetection/languages/lang.zh_cn.yml` 修改。请保留 `%占位符%` 和点击事件内的命令。未知名称会回退为英文，可自行补充 `types` 节点。修改配置或语言文件后完整重启服务器。
 
-### Search Types:
-#### Monster
-> All the monsters and slimes
+本版汉化了帮助、搜索结果、类型名称、分页、权限/参数错误、停止搜索及传送提示；服务端自身、依赖库的日志与异常原因保留原文，便于排错。
 
-#### Passive
- All the animals, NPCs and golems as well as ambient and water mobs
+## 权限
 
-#### Misc
- Everything that is not a real mob: fireworks, boats, minecarts, projectiles, dropped items, ender signals and lightning strikes.
+默认 OP 拥有全部命令权限。普通管理员可按需分配：
 
-##### Block (More like pseudo-block but that's too long)
- Entities that behave more like blocks than entities: armor stands, ender crystals, paintings, item frames and falling blocks.
+| 权限 | 用途 |
+| --- | --- |
+| `entitydetection.command` | 主命令 |
+| `entitydetection.command.search` | 发起搜索 |
+| `entitydetection.command.list` | 查看结果 |
+| `entitydetection.command.tp` | 结果传送 |
+| `entitydetection.command.stop` | 停止搜索 |
 
-#### Entity
- Search for all the entities, no matter what type they are
+## 构建
 
-#### Tile
- Search for all tile entities, no matter what type they are
+使用 JDK 17 或以上及 Maven：
 
-#### All
- Search for everything entities and tile entities/blockstates, no matter what type they are
+```text
+mvn package
+```
 
-#### <[BlockState](https://jd.papermc.io/paper/1.21.4/org/bukkit/block/BlockState.html)/[Material](https://jd.papermc.io/paper/1.21.4/org/bukkit/Material.html)>
- The categories aren't enough? Then you can search for specific tile entities directly! This is done by either inputting the class name of their block state (which is case sensitive) or the Material name!
+主插件产物为 `target/EntityDetection.jar`，不要安装 `original-EntityDetection.jar`。源码按 Java 11 字节码编译，服务器运行所需 Java 版本由服务端决定；26.3 测试使用 Java 25。
 
-#### <[EntityType](https://jd.papermc.io/paper/1.21.4/org/bukkit/entity/EntityType.html)>
- You can also search for the specific Bukkit entity type! Every single one is supported and can be combined with the other search types.
-
-If you have ideas how one of the types could be improved or for a new one just respond to the discussion thread or directly submit a pull request for a modification of the [SearchType enum](https://github.com/minebench/entitydetection/blob/master/src/main/java/de/themoep/entitydetection/searcher/searchtype.java)!
-
-
-### Examples
-
-- To search for all monsters: `/detect search monster`
-- To list the results of the last search: `/detect list`
-- To teleport to the first result: `/detect tp 1`
-
-### Permissions
-
-- `entitydetection.command`
-    - Allows the player to use the `/detect` command.
-    - Default: `op`
-- `entitydetection.command.search`
-    - Allows the player to use the `/detect search` command.
-    - Default: `op`
-- `entitydetection.command.list`
-    - Allows the player to use the `/detect list` command.
-    - Default: `op`
-- `entitydetection.command.stop`
-    - Allows the player to use the `/detect stop` command.
-    - Default: `op`
-- `entitydetection.command.tp`
-    - Allows the player to use the `/detect tp` command.
-    - Default: `op`
-
-## Configuration
-
-The plugin supports multiple languages. You can set the default language via the `de.themoep.entitydetection.default-language` system property and create your own language files in the `languages` folder. The default language is English (`en`).
-
-## Contributing
-
-Contributions are welcome! If you find any bugs or have feature requests, please open an issue on the GitHub repository.
-
-## License
-
-This project is licensed under the Mozilla Public License version 2.0. See the [LICENSE](LICENSE) file for details.
+实体与掉落物管理的后续设计见 [功能建议](docs/entity-management-ideas.md)。这些为后续建议，不属于当前版本功能。

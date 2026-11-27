@@ -3,7 +3,6 @@ package de.themoep.entitydetection.commands;
 import de.themoep.entitydetection.EntityDetection;
 import de.themoep.entitydetection.searcher.SearchResult;
 import de.themoep.entitydetection.searcher.SearchResultEntry;
-import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -32,7 +31,7 @@ public class TpSubCommand extends SubCommand {
     @Override
     public boolean execute(CommandSender sender, String[] args) {
         if(!(sender instanceof Player)) {
-            sender.sendMessage(ChatColor.RED + "This sub command can only be run by a player!");
+            sender.sendMessage(getPlugin().getMessage(sender, "error.player-only"));
             return true;
         }
 
@@ -44,7 +43,7 @@ public class TpSubCommand extends SubCommand {
 
     private <T> boolean teleport(Player sender, String page, SearchResult<T> lastResult) {
         if(lastResult == null) {
-            sender.sendMessage(ChatColor.RED + "You have to view a search result before teleporting to an entry! Use /detect search or /detect list [<type>]");
+            sender.sendMessage(getPlugin().getMessage(sender, "error.view-result-first"));
             return true;
         }
 
@@ -52,12 +51,12 @@ public class TpSubCommand extends SubCommand {
         try {
             i = Integer.parseInt(page);
         } catch(NumberFormatException e) {
-            sender.sendMessage(ChatColor.YELLOW + page + ChatColor.RED + " is not a proper number input!");
+            sender.sendMessage(getPlugin().getMessage(sender, "error.invalid-number", "input", page));
             return false;
         }
 
-        if(i == 0 || lastResult.getSortedEntries().size() < i) {
-            sender.sendMessage(ChatColor.RED + "Result " + ChatColor.YELLOW + page + ChatColor.RED + " is not in the list!");
+        if(i < 1 || lastResult.getSortedEntries().size() < i) {
+            sender.sendMessage(getPlugin().getMessage(sender, "error.no-entry", "entry", page));
             return true;
         }
 

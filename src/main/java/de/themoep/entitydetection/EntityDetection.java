@@ -14,6 +14,7 @@ import de.themoep.entitydetection.searcher.SearchType;
 import de.themoep.minedown.adventure.MineDown;
 import de.themoep.minedown.adventure.Replacer;
 import de.themoep.utils.lang.bukkit.LanguageManager;
+import de.themoep.utils.lang.LanguageConfig;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -23,6 +24,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -60,12 +62,29 @@ public class EntityDetection extends JavaPlugin {
     public void onEnable() {
         FoliaLib foliaLib = new FoliaLib(this);
         scheduler = foliaLib.getScheduler();
-        lang = new LanguageManager(this, System.getProperty("de.themoep.entitydetection.default-language", "en"));
+        saveDefaultConfig();
+        String language = System.getProperty("de.themoep.entitydetection.default-language",
+                getConfig().getString("language", "zh_cn"));
+        lang = new LanguageManager(this, language.toLowerCase(Locale.ROOT));
+        if (!getConfig().getBoolean("use-player-locale", false)) {
+            lang.setProvider(sender -> null);
+        }
         PluginCommandExecutor cmdEx = new PluginCommandExecutor(this);
         cmdEx.register(new SearchSubCommand(this));
         cmdEx.register(new TpSubCommand(this));
         cmdEx.register(new ListSubCommand(this));
         cmdEx.register(new StopSubCommand(this));
+    }
+
+    public String getTypeName(CommandSender sender, String type) {
+        String normalized = type.replaceAll("([a-z])([A-Z])", "$1_$2").toUpperCase(Locale.ROOT);
+        LanguageConfig<?> language = lang.getConfig(sender);
+        String key = "types." + normalized;
+        return language.contains(key) ? language.get(key) : Utils.enumToHumanName(type);
+    }
+
+    public String getTypeName(CommandSender sender, SearchType type) {
+        return getTypeName(sender, type.name());
     }
 
     public String getRawMessage(CommandSender sender, String key, String... replacements) {
@@ -125,10 +144,10 @@ public class EntityDetection extends JavaPlugin {
         Iterator<String> typeIter = result.getSearched().iterator();
         while (typeIter.hasNext()) {
             searchedTypes = searchedTypes.append(Component.newline())
-                    .append(getMessage(sender, "result.searched-types.entry", "type", Utils.enumToHumanName(typeIter.next())));
+                    .append(getMessage(sender, "result.searched-types.entry", "type", getTypeName(sender, typeIter.next())));
         }
 
-        Component message = getMessage(sender, "result.head", "type", Utils.enumToHumanName(result.getType()), "timestamp", dateStr, "duration", String.valueOf(result.getDuration()));
+        Component message = getMessage(sender, "result.head", "type", getTypeName(sender, result.getType()), "timestamp", dateStr, "duration", String.valueOf(result.getDuration()));
         message = Replacer.replaceIn(message, "searchedtypes", searchedTypes);
 
         List<? extends SearchResultEntry<?>> results = result.getSortedEntries();
@@ -146,7 +165,7 @@ public class EntityDetection extends JavaPlugin {
                 int entitiesListed = 0;
                 for(Entry<String, Integer> entityEntry : entry.getEntryCount()) {
                     entityCounts = entityCounts.append(getMessage(sender, "result.entity-count",
-                            "type", Utils.enumToHumanName(entityEntry.getKey()),
+                            "type", getTypeName(sender, entityEntry.getKey()),
                             "count", String.valueOf(entityEntry.getValue())
                     ));
 

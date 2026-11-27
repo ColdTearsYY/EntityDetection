@@ -6,14 +6,15 @@ folia-supported: true
 description: '${project.description}'
 softdepend: ["WorldGuard"]
 authors: [Phoenix616]
+contributors: [ColdTearsYY]
 commands:
    entitydetection:
       aliases: [detect]
-      description: Command description.
+      description: 检测实体、掉落物和方块实体密集的已加载区块
       usage: /<command> [search|tp|list|stop]
       permission: entitydetection.command
-      permission-message: You don't have the permission <permission>
+      permission-message: '你没有使用此命令的权限：<permission>'
 permissions:
    entitydetection.command:
-      description: Gives permission to the plugin command
+      description: 允许使用实体检测命令
       default: op

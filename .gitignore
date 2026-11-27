@@ -4,3 +4,9 @@
 out
 gen
 target
+
+# Local build and validation artifacts
+dependency-reduced-pom.xml
+.temp/
+.trashbin/
+Temp/
